@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Why University City's Third Ward should be cautious about heavy revitalization on Olive Boulevard.">
+<title>The Cost of Progress</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a posted public notice. A safety-orange placard carries the headline, thick black rules separate sheets, a parcel-map drawing replaces stock imagery, and the conclusion returns to orange so the page opens and closes like a notice on a door. Type is condensed signage over a plain civic text face. */
+:root{
+  --bg:#EEE2C6;
+  --surface:#F9F2E0;
+  --tint:#E2D2AB;
+  --fg:#30271A;
+  --muted:#62523F;
+  --rule:#4A3B26;
+  --accent:#D0A06A;
+  --accent-fg:#2B2115;
+  --clay:#A9693A;
+  --link:#6F4524;
+  --seg2:#8A5A34;
+  --bar:#6B5238;
+  --bar-fg:#F8F1DC;
+  --font-display:'Big Shoulders Display','Oswald','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --font-body:'Public Sans','Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#2B231A; --surface:#362D22; --tint:#42372A; --fg:#EADFC8; --muted:#B8A98F; --rule:#EADFC8;
+    --accent:#D3A06A; --accent-fg:#2B231A; --clay:#D2744E; --link:#E3AA73; --seg2:#C99468; --bar:#1F1810; --bar-fg:#EADFC8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2B231A; --surface:#362D22; --tint:#42372A; --fg:#EADFC8; --muted:#B8A98F; --rule:#EADFC8;
+    --accent:#D3A06A; --accent-fg:#2B231A; --clay:#D2744E; --link:#E3AA73; --seg2:#C99468; --bar:#1F1810; --bar-fg:#EADFC8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.62;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:40}
+a{color:var(--fg);text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{overflow-wrap:break-word;font-family:var(--font-display);text-transform:uppercase;font-weight:900;line-height:.94;letter-spacing:.005em}
+h1{font-size:clamp(1.8rem,5vw,4.2rem);overflow-wrap:anywhere}
+h2{font-size:clamp(2rem,3.8vw,3.1rem)}
+h3{font-family:var(--font-body);font-size:1.15rem;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:64ch}
+b{font-weight:700}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,7vw,92px);border-top:8px solid var(--rule)}
+.band.tint{background:var(--tint)}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);color:var(--bar-fg)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;padding-block:8px}
+.brand{font-family:var(--font-display);font-weight:900;font-size:1.45rem;text-transform:uppercase;letter-spacing:.03em;color:var(--bar-fg);text-decoration:none;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:2px;min-width:0;flex:1 1 320px;scrollbar-width:thin}
+.links a{white-space:nowrap;padding:7px 12px;color:var(--bar-fg);text-decoration:none;font-family:var(--font-display);font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.links a:hover{background:var(--accent);color:var(--accent-fg)}
+
+/* hero */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:stretch}
+.placard{min-width:0;background:var(--accent);color:var(--accent-fg);border:6px solid var(--rule);padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between}
+.placard h1{color:var(--accent-fg)}
+.hero p.sub{font-size:1.14rem;font-weight:500;margin:22px 0 0;max-width:none;color:var(--accent-fg)}
+.fund{background:var(--surface);border:6px solid var(--rule);padding:clamp(18px,2.4vw,28px);align-self:start}
+.fund h2{font-size:1.7rem;margin-bottom:16px;line-height:1}
+.bar{display:flex;height:58px;border:3px solid var(--rule)}
+.bar span{display:block}
+.bar .s1{flex:10;background:var(--accent);border-right:3px solid var(--rule)}
+.bar .s2{flex:5;background:var(--seg2)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:.95rem;line-height:1.35}
+.legend b{display:block;font-family:var(--font-display);font-size:2.2rem;line-height:1;font-weight:900;margin-bottom:2px}
+.fund .note{font-size:.88rem;color:var(--muted);margin:18px 0 0}
+.hero-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-block;padding:12px 20px;font-family:var(--font-display);font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:3px solid var(--accent-fg)}
+.btn.primary{background:var(--accent-fg);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent-fg)}
+.btn:hover{transform:translate(2px,2px)}
+
+/* position */
+.position{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px)}
+.position h2{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.position .lead{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.08;font-weight:700;max-width:none;letter-spacing:.005em}
+.position p{max-width:64ch}
+
+/* split sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,64px)}
+.split>.label{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.split>.label p{color:var(--muted);font-size:1rem;margin-top:14px}
+.split>.label h3{font-family:var(--font-display)!important;font-size:2.1rem!important;text-transform:uppercase;font-weight:900;line-height:.95}
+.split + .split{margin-top:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);border-top:4px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 24px;margin:28px 0;border-top:6px solid var(--rule)}
+.facts div{padding:16px 0 16px;border-bottom:2px solid var(--rule)}
+.facts dt{font-family:var(--font-display);font-size:1.55rem;text-transform:uppercase;font-weight:800;line-height:1.02}
+.facts dd{margin:4px 0 0;color:var(--muted);font-size:.98rem}
+dl{margin:0}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:28px 0 0;border-bottom:3px solid var(--rule)}
+.timeline li{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:3px solid var(--rule)}
+.timeline b{font-family:var(--font-display);font-size:2.1rem;line-height:1;font-weight:900;display:block}
+
+/* lists and tables */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:clamp(24px,3vw,44px);margin-top:8px}
+.cols h3{margin-bottom:12px;padding-bottom:8px;border-bottom:4px solid var(--rule);font-family:var(--font-display);font-size:1.7rem;text-transform:uppercase;font-weight:800}
+ul.plain{margin:0 0 1em;padding-left:1.2em}
+ul.plain li{margin:0 0 .6em;max-width:62ch}
+ul.plain li::marker{color:var(--fg)}
+.tablewrap{overflow-x:auto;margin:24px 0;border:3px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:2px solid var(--rule)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{width:28%;font-weight:700;background:var(--fg);color:var(--bg)}
+.pull{font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;line-height:1.02;max-width:20ch;margin:36px 0;text-transform:uppercase;letter-spacing:.005em}
+.small{font-size:.92rem;color:var(--muted)}
+.steps{padding-left:1.3em;margin:0 0 1em}
+.steps li{margin:0 0 .9em;max-width:62ch}
+.steps li::marker{font-family:var(--font-display);font-weight:900;font-size:1.3em}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.act li{background:var(--surface);color:var(--fg);border:3px solid var(--rule);padding:14px 16px;font-family:var(--font-display);font-size:1.45rem;font-weight:800;text-transform:uppercase;line-height:1.05}
+.sources ul{padding-left:1.15em;margin:0 0 1.4em}
+.sources li{margin:0 0 .5em;max-width:80ch;overflow-wrap:anywhere;font-size:.96rem}
+#conclusion{background:var(--accent);color:var(--accent-fg);border-top-color:var(--rule)}
+#conclusion a{color:var(--accent-fg);text-decoration-color:var(--accent-fg)}
+#conclusion ul.plain li::marker{color:var(--accent-fg)}
+footer{border-top:8px solid var(--rule);background:var(--bar);padding-block:32px}
+footer p{color:var(--bar-fg);font-size:.92rem;margin:0}
+
+/* pictures and charts */
+.il-street{fill:var(--tint)}
+.il-dash{stroke:var(--muted);stroke-width:2;stroke-dasharray:12 9;fill:none}
+.il-lot{fill:var(--surface);stroke:var(--rule);stroke-width:2}
+.il-cleared{fill:url(#hatch);stroke:var(--rule);stroke-width:2}
+.il-hatch{stroke:var(--clay);stroke-width:3.5}
+.il-roof{fill:var(--fg)}
+.il-body{fill:var(--seg2)}
+.il-big{fill:var(--surface);stroke:var(--rule);stroke-width:5}
+.il-bldg{fill:var(--fg)}
+.il-sign{fill:var(--accent)}
+.il-car{stroke:var(--muted);stroke-width:3}
+.il-text{font-family:var(--font-display);font-weight:900;fill:var(--bg);font-size:25px;text-transform:uppercase;letter-spacing:.06em}
+.il-shop{fill:var(--surface);stroke:var(--rule);stroke-width:3}
+.il-awn1{fill:var(--accent);stroke:var(--rule);stroke-width:3}
+.il-awn2{fill:var(--seg2);stroke:var(--rule);stroke-width:3}
+.il-awn3{fill:var(--fg);stroke:var(--rule);stroke-width:3}
+.il-win{fill:var(--tint);stroke:var(--rule);stroke-width:2.5}
+.il-door{fill:var(--surface);stroke:var(--rule);stroke-width:2.5}
+.il-ground{stroke:var(--rule);stroke-width:4}
+.art{margin:clamp(28px,4vw,48px) 0 0;border:3px solid var(--rule);background:var(--surface);padding:clamp(10px,1.6vw,18px)}
+.art svg{display:block;width:100%;height:auto}
+.art figcaption{font-size:.88rem;color:var(--muted);margin-top:10px}
+.art.inline{margin:0 0 28px;max-width:640px}
+.chart{margin:28px 0;padding:20px 22px;background:var(--surface);border:3px solid var(--rule)}
+.chart-title{font-family:var(--font-display);font-weight:800;font-size:1.6rem;text-transform:uppercase;line-height:1;margin:0 0 18px;max-width:none}
+.chart .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;margin:0 0 18px}
+.chart .lab{font-size:.96rem;font-weight:600;grid-column:1;grid-row:1}
+.chart .track{display:block;height:36px;background:var(--tint);border:2px solid var(--rule);overflow:hidden;grid-column:1/-1;grid-row:2}
+.chart .fill{display:block;height:100%;background:var(--accent);border-right:3px solid var(--rule)}
+.chart .fill.alt{background:var(--seg2)}
+.chart .val{font-family:var(--font-display);font-weight:900;font-size:1.55rem;line-height:1;grid-column:2;grid-row:1;text-align:right}
+.chart-cap{font-size:.88rem;color:var(--muted);margin:14px 0 0;max-width:none}
+.charts2{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.charts2 .chart{margin:28px 0 0}
+
+/* editing (shown only to people who can edit this page) */
+footer{padding-bottom:104px}
+.editbar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px);background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:8px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.editbar .status{font-size:.9rem;color:var(--muted);padding:0 6px;max-width:42ch}
+.editbar .eb{font:600 .95rem var(--font-body);padding:9px 14px;border-radius:7px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);cursor:pointer}
+.editbar .eb.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.editbar .eb:disabled{opacity:.45;cursor:default}
+body.editing [contenteditable]{outline:1px dashed var(--rule);outline-offset:3px;border-radius:2px;cursor:text}
+body.editing [contenteditable]:hover{outline-color:var(--link)}
+body.editing [contenteditable]:focus{outline:2px solid var(--accent)}
+body.editing [contenteditable]:empty{min-height:1.6em}
+body.editing [contenteditable]:empty::before{content:"Type here";color:var(--muted)}
+
+@media (max-width:820px){
+  .site-header{position:static}
+  .hero-grid,.position,.split{grid-template-columns:minmax(0,1fr)}
+  .split>.label,.position h2{position:static}
+  body{font-size:17px}
+  .timeline li{grid-template-columns:90px minmax(0,1fr)}
+  .fund{align-self:stretch}
+}
+
+/* pages: one view at a time, chosen by the address hash (script sets body[data-view]) */
+main{min-height:62vh}
+.split>.label h2{font-size:clamp(1.7rem,2.5vw,2.3rem);overflow-wrap:normal;hyphens:auto}
+.links a[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
+.pager{border-top:8px solid var(--rule);background:var(--surface)}
+.pager .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:22px}
+.pager a{display:block;padding:12px 18px;border:3px solid var(--rule);background:var(--bg);color:var(--fg);text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em}
+.pager a:hover{background:var(--accent);color:var(--accent-fg)}
+.pager small{display:block;font-family:var(--font-body);font-weight:500;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--muted)}
+.pager a:hover small{color:var(--accent-fg)}
+.pager .next{margin-left:auto;text-align:right}
+</style>
+
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#home">The Cost of Progress</a>
+    <nav class="links" aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#ward">The Ward</a>
+      <a href="#concerns">Concerns</a>
+      <a href="#voices">Voices</a>
+      <a href="#grant">Repair grant</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#proposal">Our proposal</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" data-page="home">
+  <div class="wrap hero-grid">
+    <div class="placard">
+      <div>
+      <h1>Revitalization is not the same as progress for the people who live here.</h1>
+      <p class="sub">University City's Third Ward is changing. Before the city decides how much to change it, residents deserve to know who may be displaced, which small businesses may close, and how rising home values can turn into rising tax bills.</p>
+      <div class="hero-nav">
+        <a class="btn primary" href="#plan">Read the story</a>
+        <a class="btn ghost" href="#conclusion">Jump to the conclusion</a>
+      </div>
+    </div>
+    </div>
+    <aside class="fund" aria-label="Where the TIF money goes">
+      <h2>Where the $15 million is meant to go</h2>
+      <div class="bar" role="img" aria-label="$10 million for residential neighborhoods and $5 million for the Olive Boulevard commercial corridor">
+        <span class="s1"></span><span class="s2"></span>
+      </div>
+      <div class="legend">
+        <div><b>$10 million</b>Third Ward residential neighborhoods</div>
+        <div><b>$5 million</b>Olive Boulevard businesses</div>
+      </div>
+      <p class="note">Raised over time through tax increment financing on the Market at Olive development. Source: City of University City.</p>
+    </aside>
+  </div>
+  <div class="wrap"><figure class="art"><svg viewBox="0 0 1000 230" role="img" aria-label="Illustration of a map: rows of small residential lots on the left, some of them cleared, beside one large commercial parcel on the right"><defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="il-hatch" x1="0" y1="0" x2="0" y2="10"/></pattern></defs><rect class="il-street" x="0" y="100" width="638" height="30"/><rect class="il-street" x="610" y="0" width="28" height="230"/><line class="il-dash" x1="0" y1="115" x2="610" y2="115"/><rect class="il-lot" x="14" y="28" width="41" height="64"/><polygon class="il-roof" points="20,58 34,42 49,58"/><rect class="il-body" x="22" y="58" width="25" height="24"/><rect class="il-lot" x="59" y="28" width="41" height="64"/><polygon class="il-roof" points="65,58 79,42 94,58"/><rect class="il-body" x="67" y="58" width="25" height="24"/><rect class="il-lot" x="104" y="28" width="41" height="64"/><polygon class="il-roof" points="110,58 124,42 139,58"/><rect class="il-body" x="112" y="58" width="25" height="24"/><rect class="il-lot" x="149" y="28" width="41" height="64"/><polygon class="il-roof" points="155,58 169,42 184,58"/><rect class="il-body" x="157" y="58" width="25" height="24"/><rect class="il-lot" x="194" y="28" width="41" height="64"/><polygon class="il-roof" points="200,58 214,42 229,58"/><rect class="il-body" x="202" y="58" width="25" height="24"/><rect class="il-lot" x="239" y="28" width="41" height="64"/><polygon class="il-roof" points="245,58 259,42 274,58"/><rect class="il-body" x="247" y="58" width="25" height="24"/><rect class="il-lot" x="284" y="28" width="41" height="64"/><polygon class="il-roof" points="290,58 304,42 319,58"/><rect class="il-body" x="292" y="58" width="25" height="24"/><rect class="il-lot" x="329" y="28" width="41" height="64"/><polygon class="il-roof" points="335,58 349,42 364,58"/><rect class="il-body" x="337" y="58" width="25" height="24"/><rect class="il-lot" x="374" y="28" width="41" height="64"/><polygon class="il-roof" points="380,58 394,42 409,58"/><rect class="il-body" x="382" y="58" width="25" height="24"/><rect class="il-lot" x="419" y="28" width="41" height="64"/><polygon class="il-roof" points="425,58 439,42 454,58"/><rect class="il-body" x="427" y="58" width="25" height="24"/><rect class="il-cleared" x="464" y="28" width="41" height="64"/><rect class="il-cleared" x="509" y="28" width="41" height="64"/><rect class="il-cleared" x="554" y="28" width="41" height="64"/><rect class="il-lot" x="14" y="138" width="41" height="64"/><polygon class="il-roof" points="20,168 34,152 49,168"/><rect class="il-body" x="22" y="168" width="25" height="24"/><rect class="il-lot" x="59" y="138" width="41" height="64"/><polygon class="il-roof" points="65,168 79,152 94,168"/><rect class="il-body" x="67" y="168" width="25" height="24"/><rect class="il-lot" x="104" y="138" width="41" height="64"/><polygon class="il-roof" points="110,168 124,152 139,168"/><rect class="il-body" x="112" y="168" width="25" height="24"/><rect class="il-lot" x="149" y="138" width="41" height="64"/><polygon class="il-roof" points="155,168 169,152 184,168"/><rect class="il-body" x="157" y="168" width="25" height="24"/><rect class="il-lot" x="194" y="138" width="41" height="64"/><polygon class="il-roof" points="200,168 214,152 229,168"/><rect class="il-body" x="202" y="168" width="25" height="24"/><rect class="il-lot" x="239" y="138" width="41" height="64"/><polygon class="il-roof" points="245,168 259,152 274,168"/><rect class="il-body" x="247" y="168" width="25" height="24"/><rect class="il-lot" x="284" y="138" width="41" height="64"/><polygon class="il-roof" points="290,168 304,152 319,168"/><rect class="il-body" x="292" y="168" width="25" height="24"/><rect class="il-lot" x="329" y="138" width="41" height="64"/><polygon class="il-roof" points="335,168 349,152 364,168"/><rect class="il-body" x="337" y="168" width="25" height="24"/><rect class="il-lot" x="374" y="138" width="41" height="64"/><polygon class="il-roof" points="380,168 394,152 409,168"/><rect class="il-body" x="382" y="168" width="25" height="24"/><rect class="il-lot" x="419" y="138" width="41" height="64"/><polygon class="il-roof" points="425,168 439,152 454,168"/><rect class="il-body" x="427" y="168" width="25" height="24"/><rect class="il-cleared" x="464" y="138" width="41" height="64"/><rect class="il-cleared" x="509" y="138" width="41" height="64"/><rect class="il-cleared" x="554" y="138" width="41" height="64"/><rect class="il-big" x="652" y="28" width="334" height="174"/><rect class="il-bldg" x="676" y="52" width="250" height="90"/><rect class="il-sign" x="676" y="52" width="250" height="16"/><text class="il-text" x="801" y="112" text-anchor="middle">Market at Olive</text><line class="il-car" x1="676" y1="160" x2="676" y2="188"/><line class="il-car" x1="698" y1="160" x2="698" y2="188"/><line class="il-car" x1="720" y1="160" x2="720" y2="188"/><line class="il-car" x1="742" y1="160" x2="742" y2="188"/><line class="il-car" x1="764" y1="160" x2="764" y2="188"/><line class="il-car" x1="786" y1="160" x2="786" y2="188"/><line class="il-car" x1="808" y1="160" x2="808" y2="188"/><line class="il-car" x1="830" y1="160" x2="830" y2="188"/><line class="il-car" x1="852" y1="160" x2="852" y2="188"/><line class="il-car" x1="874" y1="160" x2="874" y2="188"/><line class="il-car" x1="896" y1="160" x2="896" y2="188"/></svg><figcaption>Illustration: small residential lots, some cleared, beside one large commercial parcel. Not to scale.</figcaption></figure></div>
+</section>
+
+<section class="band tint" id="position" data-page="home">
+  <div class="wrap position">
+    <h2>Our position in brief</h2>
+    <div>
+      <p class="lead">The Third Ward is one of University City's three wards, a historically African American neighborhood close to Delmar that has long been underserved, and its century-old homes are now being passed down to a new generation of the families who built them.</p>
+      <p>As the Market at Olive brings national anchors like Costco and Target to the area, and after some residents were relocated to make way for development, we are calling on University City to make sure the people who stayed through years of neglect are the ones who benefit.</p>
+      <p>The city's $15 million Tax Increment Financing (TIF) district, running until about 2046, funds a home repair program, expected to begin in December 2026, that offers grants of up to $15,000 for essential repairs like roofs, foundations, and windows. Recipients must have lived in their homes for five years and stay another five, a rule meant to keep the benefits with long-term residents.</p>
+      <p>The TIF alone is not enough. The grants will not reach every home, and residents report that anticipation of the TIF has already drawn in investors who buy homes and leave them empty until prices climb. With little new housing being built, rising values will mean higher taxes for residents on fixed incomes.</p>
+      <p>We urge University City to pair the TIF with property tax relief for existing homeowners, expanded repair support, safeguards against speculation, affordable housing, support for local businesses, and a standing voice for residents in how TIF dollars are spent, so that growth strengthens the Third Ward for the people who have been here all along.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ward" data-page="ward">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>The Third Ward</h2></div>
+      <div>
+        <p>University City is an inner-ring suburb of St. Louis with about 35,000 residents, bordering the western city limits and the Delmar Loop. It has three wards, and the city's own 2024 planning document describes the Third Ward as the only ward that is majority minority. The ward sits mostly north of Olive Boulevard, which forms its southern edge and is one of the city's two main commercial corridors.</p>
+        <p>The Olive corridor is home to many small, family-run and immigrant-owned businesses, including the cluster of restaurants and shops near Jeffrey Plaza that many people call an unofficial Chinatown.</p>
+        <dl class="facts">
+          <div><dt>Widest range of household income</dt><dd>Of the city's three wards</dd></div>
+          <div><dt>Lowest assessed property value</dt><dd>Of the city's three wards</dd></div>
+          <div><dt>Highest share of renters</dt><dd>Of the city's three wards</dd></div>
+          <div><dt>Only majority-minority ward</dt><dd>City of University City, 2024</dd></div>
+        </dl>
+        <p class="small">Source: FOR the 3rd Ward Housing and Revitalization Plan, October 2024, p. 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="plan" data-page="ward">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>The Plan</h2></div>
+      <div>
+        <p>The city's approach to the Third Ward is built on Tax Increment Financing (TIF), a tool that sets aside part of the new tax revenue from a development to pay for improvements. The central project is Market at Olive, a commercial development at Olive Boulevard and Interstate 170 led by Novus Development.</p>
+        <p>According to the city's own plan, Market at Olive opened in 2022 on the site of former homes, a school, two churches and a long-standing strip mall that housed more than a dozen businesses. The city now describes it as an approximately 50-acre, $211 million project anchored by a Costco, with a Target and Dierbergs following.</p>
+        <p>Under Missouri law a TIF lasts at most 23 years. It captures the growth in property taxes plus 50 percent of new sales taxes inside the district. The city says the Market at Olive TIF will produce about $15 million for the Third Ward over time, guided by the FOR the 3rd Ward Housing and Revitalization Plan. Its stated goals are to increase housing values, promote economic diversity, encourage homeownership and revitalize the ward.</p>
+        <p>Activities the TIF can pay for include housing rehabilitation, acquisition of residential property, demolition, park development and construction for commercial uses.</p>
+        <ol class="timeline" aria-label="Timeline">
+          <li><b>2018</b>The city asks developers for proposals at Olive and I-170. The TIF commission votes 10 to 2 to advance the financing plan.</li>
+          <li><b>2022</b>Market at Olive opens with a Costco as its anchor.</li>
+          <li><b>October 2024</b>The FOR the 3rd Ward Housing and Revitalization Plan is published, with a home repair toolkit.</li>
+          <li><b>2026</b>Target and Dierbergs are set to open. Home repair grants are expected to begin in December.</li>
+          <li><b>About 2046</b>The TIF is expected to end, and the other taxing districts again collect all taxes from the area.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="concerns" data-page="concerns">
+  <div class="wrap">
+    <div class="split">
+      <div class="label">
+        <h2>Three concerns</h2>
+        <p>Displacement, local business, and what rising home values do to tax bills.</p>
+      </div>
+      <div>
+        <h3>Residents can be displaced</h3>
+        <p>Displacement happens when people can no longer afford to stay in a neighborhood or are pushed out by redevelopment. It does not need a bulldozer. Rising rents, higher tax bills and buyouts can do the same work more quietly.</p>
+        <p>In the Third Ward, the redevelopment plan allows the city to acquire residential property and demolish buildings, and Market at Olive was built where homes once stood. During the approval process, residents raised a consistent worry: that the ward would change in ways that do not reflect the needs or values of the people who live there. The city's 2022 Community Vision 2040 report recorded resident concerns about the loss of small businesses and about Third Ward gentrification. Local reporting in 2018 also noted that the Olive corridor is heavily African American and home to many Asian and other minority-owned businesses, while the TIF commission reviewing the plan was almost entirely white.</p>
+        <p class="pull">If revitalization succeeds, who is still living here in 20 years?</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="label"><h3 style="font-size:1.5rem">Small businesses lose to large ones</h3></div>
+      <div>
+        <figure class="art inline"><svg viewBox="0 0 600 170" role="img" aria-label="Illustration of a row of small neighborhood shops with colored awnings"><g transform="translate(10,0)"><rect class="il-shop" x="0" y="48" width="185" height="102"/><polygon class="il-awn1" points="-6,76 191,76 181,104 4,104"/><rect class="il-win" x="14" y="112" width="100" height="38"/><rect class="il-door" x="130" y="108" width="40" height="42"/></g><g transform="translate(205,0)"><rect class="il-shop" x="0" y="48" width="185" height="102"/><polygon class="il-awn2" points="-6,76 191,76 181,104 4,104"/><rect class="il-win" x="14" y="112" width="100" height="38"/><rect class="il-door" x="130" y="108" width="40" height="42"/></g><g transform="translate(400,0)"><rect class="il-shop" x="0" y="48" width="185" height="102"/><polygon class="il-awn3" points="-6,76 191,76 181,104 4,104"/><rect class="il-win" x="14" y="112" width="100" height="38"/><rect class="il-door" x="130" y="108" width="40" height="42"/></g><line class="il-ground" x1="0" y1="150" x2="600" y2="150"/></svg><figcaption>Illustration: independent shops along a neighborhood commercial street.</figcaption></figure>
+        <p>Small businesses are the Third Ward's economic and cultural backbone, and they are the most exposed to large-scale redevelopment. Business owners around Jeffrey Plaza were told they would need to relocate if the Market at Olive plan went forward, and several said they were not receiving regular updates. The city's meeting about the project's effect on Olive Boulevard businesses drew only a handful of owners, after notice went out by postcard and was not posted on the city's website.</p>
+        <p>The plan centered on bringing a big-box retailer and higher-end housing to the interchange. Critics argued this would pull customers and sales tax away from the independent shops and restaurants along the rest of Olive. One restaurant owner told local public radio the project threatened more than his own business, saying it takes away from the region's culture.</p>
+        <p>When a chain replaces a local owner, more of every dollar leaves the community, and the character that drew people to the corridor can be lost.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="label"><h3 style="font-size:1.5rem">Higher values can mean higher bills</h3></div>
+      <div>
+        <p>Rising home values sound like good news, and for owners who plan to sell they can be. For long-time residents who plan to stay, higher values usually mean higher assessments and bigger property tax bills, while incomes often do not rise at the same pace. Renters feel it too, because landlords pass on higher costs through higher rents.</p>
+        <p>The city's own plan names increasing housing values as a goal. That goal helps people who own and want to sell, and it can squeeze people on fixed or modest incomes. Research from the Federal Reserve Bank of Philadelphia on a city that reassessed property values found that gentrification's effect on homeowners' tax bills showed up through higher tax amounts and later tax delinquencies once assessments caught up with market prices.</p>
+        <p>Residents add a local worry. Some buyers purchase a home and let it sit until the market rises, and with almost no new housing being built, a shortage pushes values up for everyone nearby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="voices" data-page="voices">
+  <div class="wrap">
+    <div class="split">
+      <div class="label">
+        <h2>What we heard</h2>
+        <p>Points from an interview about the TIF and the Third Ward.</p>
+      </div>
+      <div>
+        <div class="cols">
+          <div>
+            <h3>What the TIF is meant to do</h3>
+            <ul class="plain">
+              <li>It was designed for the Third Ward, delivered partly as grants to residents. The trade-off: development gets built, and part of the money it generates goes back to the community.</li>
+              <li>It is meant to be extra money for a ward that went years without investment, and to benefit long-term residents.</li>
+              <li>Costco was the anchor, with Target and Dierbergs following.</li>
+              <li>Planned work includes street-by-street lighting to improve looks and safety, and efforts to preserve the style of the area's century-old homes.</li>
+              <li>Repair grants aim to stabilize a house first. Many homes have problems residents put off for other priorities, such as roof leaks that damage the home further.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What residents worry about</h3>
+            <ul class="plain">
+              <li>Property values will rise and so will taxes, and residents with the least money will struggle to keep up.</li>
+              <li>The TIF does not reach every home, and some of the most neglected homes may be missed.</li>
+              <li>Some people buy a home and let it sit until the market rises, leaving homes neglected.</li>
+              <li>Almost no new housing is being built, and a shortage pushes values up.</li>
+              <li>Many homes are now handed down to a new generation of the families who built them, and that generation has to pay for the upkeep.</li>
+              <li>Backlash against the TIF has been strong, and the media has shaped how it is seen.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="grant" data-page="grant">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>The home repair grant</h2></div>
+      <div>
+        <p>The city's October 2024 plan recommends a Home Repair Grant of up to $15,000 per household, with the city matching what a homeowner invests. It is meant for long-time Third Ward residents, not outside investors or developers. The plan says the grant would be forgiven by one fifth each year as long as the owner stays in the home.</p>
+        <div class="tablewrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">Who qualifies</th><td>Owners who have lived in the home at least 5 years, with clear title, current taxes and mortgage, and homeowner's insurance</td></tr>
+              <tr><th scope="row">Income limits</th><td>None recommended. Households under 80 percent of area median income would put in a smaller match.</td></tr>
+              <tr><th scope="row">What it pays for</th><td>Roofs, windows, plumbing, electrical, heating and cooling, masonry, flood repair and sump pumps</td></tr>
+              <tr><th scope="row">Funding</th><td>$3.3 million over the life of the TIF, enough for up to 220 grants</td></tr>
+              <tr><th scope="row">Related program</th><td>An Aging in Place grant of up to $6,800 for residents over 60: $1.02 million, up to 150 grants</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Source: FOR the 3rd Ward plan, p. 34 to 35.</p>
+        <figure class="chart"><p class="chart-title">Grants the plan would fund over the life of the TIF</p><div class="row"><span class="lab">Home Repair Grant, up to $15,000</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">220 grants, $3.3M</span></div><div class="row"><span class="lab">Aging in Place Grant, up to $6,800</span><span class="track"><span class="fill alt" style="width:68.2%"></span></span><span class="val">150 grants, $1.02M</span></div><p class="chart-cap">Bars show the number of grants. Source: FOR the 3rd Ward plan, p. 34 to 35.</p></figure>
+        <h3 style="margin-top:28px">Why it is not enough on its own</h3>
+        <p>Two hundred twenty grants cannot reach every home in the ward. The plan's own stakeholder meetings also record that developers and corporations from outside University City had been buying single-family houses there, with a few quality rehabs, many flips, and many rentals at rising rents. Stakeholders feared corporate owners would make owner-occupancy harder, push up prices and rents, and prey on older homeowners with code-enforcement or title problems (plan, p. 15).</p>
+        <p>In the plan's final round of engagement, residents asked that grants be open to everyone regardless of income, and that they cover flood fixes such as sump pumps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="evidence" data-page="evidence">
+  <div class="wrap">
+    <div class="split">
+      <div class="label">
+        <h2>Lessons from other places</h2>
+        <p>What happened when investment arrived without protections.</p>
+      </div>
+      <div>
+        <h3>Third Ward, Houston</h3>
+        <p>Between the 2010 and 2020 censuses, Houston's Third Ward lost more than 8,000 Black residents even as its overall population grew by 35 percent. A local university researcher said the share of Black residents fell from more than three quarters of the neighborhood to under 45 percent. About three in four residents there are renters.</p>
+        <figure class="chart"><p class="chart-title">Share of Houston's Third Ward residents who are Black</p><div class="row"><span class="lab">2010 census</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">More than 75%</span></div><div class="row"><span class="lab">2020 census</span><span class="track"><span class="fill alt" style="width:45%"></span></span><span class="val">Under 45%</span></div><p class="chart-cap">The source reports more than three quarters in 2010 and under 45 percent in 2020, so the bars mark those thresholds. Source: ABC13, May 2022.</p></figure>
+        <h3 style="margin-top:28px">University City, Philadelphia</h3>
+        <p>This is a different place with the same name, used here only as a comparison. University-tied redevelopment there displaced more than 800 families in the 1960s, about two thirds of them families of color. Decades later, the median home price in the neighborhoods that make up Philadelphia's University City rose from just under $100,000 to a record $316,000 in about 15 years, and homes near a favored public school saw assessments rise an average of 268 percent in one reassessment. Philadelphia responded with tools such as a homestead exemption for owner-occupants and requirements that new development include below-market units.</p>
+        <div class="charts2"><figure class="chart"><p class="chart-title">Median home price, Philadelphia University City neighborhoods</p><div class="row"><span class="lab">About 15 years earlier</span><span class="track"><span class="fill" style="width:31.6%"></span></span><span class="val">Just under $100,000</span></div><div class="row"><span class="lab">2016</span><span class="track"><span class="fill alt" style="width:100%"></span></span><span class="val">$316,000</span></div><p class="chart-cap">The earlier bar is drawn at $100,000; the source says just below that. Source: University City District 2016 report, via Technical.ly.</p></figure><figure class="chart"><p class="chart-title">Median assessed value of a single-family home, ZIP 19104</p><div class="row"><span class="lab">2019</span><span class="track"><span class="fill" style="width:56.2%"></span></span><span class="val">$80,600</span></div><div class="row"><span class="lab">New assessment</span><span class="track"><span class="fill alt" style="width:100%"></span></span><span class="val">$143,450, up 78%</span></div><p class="chart-cap">Source: The Philadelphia Inquirer, May 2022.</p></figure></div>
+        <p>These cities show how investment can be capitalized into land values and prices, and why protections have to be built in early.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="label"><h2>What we still don't know</h2></div>
+      <div>
+        <p>Redevelopment on Olive Boulevard is clear, and so are the resident concerns recorded in the city's Community Vision 2040 report. What is not yet proven is that gentrification has already happened. Much of what is published about the project comes from the city or people involved in it, so this site compares those sources with residents' accounts. Questions still open:</p>
+        <ul class="plain">
+          <li>How have home prices, rents and property taxes changed in the Third Ward?</li>
+          <li>How many homes are owner-occupied versus rented, and is that changing?</li>
+          <li>How many businesses have opened and closed along Olive, and who owns them?</li>
+          <li>How many homes and businesses were displaced, and where did they go?</li>
+          <li>Is the $15 million reaching existing residents and small businesses?</li>
+          <li>Are the new jobs going to people who already live nearby?</li>
+          <li>How is the city measuring whether the TIF helps existing residents, and what is it doing to prevent displacement?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="label"><h2>A better path</h2></div>
+      <div>
+        <p><b>A St. Louis example.</b> Cortex, in Midtown St. Louis, began as a redevelopment project in 2002. Public-private partnerships turned underused land and buildings into an innovation district that attracted businesses, research institutions and jobs. It also shows the risk: more development can push up property values and raise affordability concerns for people already living nearby.</p>
+        <p><b>What University City could borrow.</b> Renovate vacant commercial buildings, improve sidewalks and lighting, support local entrepreneurs, and use the $5 million set aside for the Olive corridor for those improvements, with existing small businesses first in line.</p>
+        <p><b>Who decides.</b> The University City Council approves policy changes and new public funding. The Planning and Zoning Department reviews permits and development plans. The Third Ward Revitalization Task Force helps shape strategy. Spending must follow the adopted plan and Missouri's TIF law, and property owners must agree to any work on their buildings.</p>
+        <p><b>Who pays.</b> The TIF's $5 million for the commercial corridor, private investment from developers and owners, and outside grants and partnerships. Because the money already exists, the question is mainly who gets priority for it.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="label"><h2>Other perspectives</h2></div>
+      <div>
+        <p>A credible case acknowledges what supporters say. City leaders and the Third Ward's elected representatives backed the redevelopment, arguing that the area needed investment, that Market at Olive would generate significant sales tax for the city, and that the TIF would direct about $15 million into the ward's housing and businesses. The city describes the 2024 plan as community-led, with a resident task force, and says its goals include equitable growth, homeownership and neighborhood improvements. Supporters also point out that disinvestment has real costs, including vacant buildings, aging housing and fewer services.</p>
+        <p>Their strongest argument is the home repair grant: it is aimed at long-time residents rather than investors, and it is funded by tax revenue from the new development. Residents interviewed for this project also stressed that the TIF is meant as extra money for a ward that went years without investment.</p>
+        <p>This site's position is not that the Third Ward should be left alone. It is that the pace and scale of revitalization matter, and that protections for residents and local businesses should come first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proposal" data-page="proposal">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>Our proposal</h2><p>A feasible way to invest in the Third Ward without pushing out the people who live and work there.</p></div>
+      <div>
+        <p class="lead">Keep the $15 million, and add protections: pair the TIF with tax relief, repair help, business support and a real voice for residents, added step by step.</p>
+        <p>This proposal does not ask the city to turn down investment. It asks the city to pause between phases until safeguards are in place, and to spend money it already has on the people most at risk. Every step below uses a body or funding source that already exists.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">What it means</th><th scope="col">Who decides and who pays</th><th scope="col">When (proposed)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. Check in before each new phase</th><td>Market at Olive is already being built in phases, with the Costco first and Target and Dierbergs after. Add a public checkpoint before each remaining phase to ask who has benefited and who has been pushed out.</td><td>City Council and Planning and Zoning review plans and permits. No new money needed.</td><td>Before each remaining phase is approved</td></tr>
+              <tr><th scope="row">2. Protect homeowners</th><td>Property tax relief or a cap for long-time owners, and repair grants that reach more than the first 220 homes.</td><td>City Council would approve any policy change. Repair grants come from the TIF; tax relief needs legal review. Philadelphia's homestead exemption is one model.</td><td>Repair grants expected to begin December 2026; relief to follow</td></tr>
+              <tr><th scope="row">3. Protect local businesses</th><td>Use the $5 million set aside for the Olive corridor to renovate vacant buildings, improve sidewalks and lighting, and give grants to existing small businesses first, as Cortex did with local entrepreneurs.</td><td>City Council, using the TIF's $5 million corridor funds. Eligible projects must follow the adopted plan and Missouri's TIF law.</td><td>First year of corridor spending</td></tr>
+              <tr><th scope="row">4. Keep housing affordable</th><td>Require affordable units and a right to return and relocation support for anyone displaced in future projects.</td><td>City Council through development agreements and zoning. Philadelphia requires below-market units in new development.</td><td>Before any new project is approved</td></tr>
+              <tr><th scope="row">5. Give residents a voice</th><td>Plain-language notice of every meeting, residents on the Task Force with real input, and public reports on who is gaining and who is leaving.</td><td>Third Ward Revitalization Task Force and City Council. Low cost.</td><td>Immediately, then every year</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Timing is our proposal, not the city's schedule. The December 2026 start for repair grants comes from the city's plan. Sources: University City Third Ward plan; Cortex case study; Philadelphia examples on the Evidence page.</p>
+        <h3 style="margin-top:28px">Why this is feasible</h3>
+        <ul class="plain">
+          <li><b>The authority exists.</b> University City can regulate land use, approve development plans, issue permits and direct eligible redevelopment funding.</li>
+          <li><b>The money exists.</b> The TIF sets aside $10 million for residential neighborhoods and $5 million for the Olive corridor, and the plan includes a $3.3 million repair grant fund.</li>
+          <li><b>It has been tried elsewhere.</b> Philadelphia used homestead exemptions and below-market unit requirements, and Cortex in St. Louis paired public and private investment with support for local entrepreneurs.</li>
+          <li><b>The open question is priority.</b> Because the funds are already planned, the real decision is who gets first claim on them.</li>
+        </ul>
+        <h3 style="margin-top:28px">How we would know it is working</h3>
+        <ul class="plain">
+          <li>Fewer long-time homeowners selling under pressure or falling behind on taxes.</li>
+          <li>Small businesses on Olive staying open and new ones opening.</li>
+          <li>More repair grants reaching homes, including the most neglected ones.</li>
+          <li>Residents saying they knew about meetings and had a say.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="conclusion" data-page="conclusion">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>Conclusion: why the Third Ward should be cautious</h2></div>
+      <div>
+        <p>The Third Ward should be worried about heavy revitalization, and should slow down until safeguards are in place, for three connected reasons.</p>
+        <ol class="steps">
+          <li><b>Residents can be displaced.</b> The plan allows property acquisition and demolition, and the ward is the city's only majority-minority ward. History in Houston and Philadelphia shows that when investment arrives without protections, the people who made a neighborhood are often the ones who cannot stay.</li>
+          <li><b>Small businesses lose to large ones.</b> Local owners along Olive were told they might have to relocate for a big-box project, and many said they were poorly informed. Every independent business that closes takes money, jobs and culture out of the community.</li>
+          <li><b>Higher values can mean higher bills.</b> Rising home values and assessments help sellers but can strain long-time owners and renters, and the plan's own goal is to raise housing values.</li>
+        </ol>
+        <h3 style="margin-top:28px">What caution looks like in practice</h3>
+        <ul class="plain">
+          <li>Add a public checkpoint before each remaining phase of development.</li>
+          <li>Guarantee a right to return and relocation support for anyone displaced.</li>
+          <li>Set aside affordable units.</li>
+          <li>Protect and fund existing local businesses before inviting chains.</li>
+          <li>Freeze or cap property tax increases for long-time homeowners.</li>
+          <li>Expand repair funding beyond the first 220 grants.</li>
+          <li>Slow speculative investor purchases.</li>
+          <li>Give residents real decision-making power, with plain-language notice of every meeting.</li>
+        </ul>
+        <p class="pull">Revitalization should be measured by who benefits. If the people already living and working in the Third Ward are not the ones who stay and prosper, it has not been progress.</p>
+        <h3>What you can do</h3>
+        <p><b>Make sure the people who stayed are the ones who benefit.</b> The Third Ward's future is being decided now. Before the city moves further, ask your council members to pair the $15 million TIF with real protections: tax relief and repair help for long-time homeowners, support for small businesses on Olive, and a real say for residents. See the full plan on the <a href="#proposal">Our proposal</a> page.</p>
+        <ul class="act">
+          <li>Email your Third Ward council members</li>
+          <li>Speak at a University City Council meeting</li>
+          <li>Join the community task force</li>
+          <li>Share this site</li>
+        </ul>
+        <p style="margin-top:20px">Learn more from the city: <a href="https://ucitymo.org/950/For-the-3rd-Ward" target="_blank" rel="noopener">For the 3rd Ward</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint sources" id="sources" data-page="sources">
+  <div class="wrap">
+    <div class="split">
+      <div class="label"><h2>Sources</h2></div>
+      <div>
+        <ul>
+          <li><a href="https://ucitymo.org/950/For-the-3rd-Ward" target="_blank" rel="noopener">For the 3rd Ward (City of University City)</a></li>
+          <li><a href="https://www.ucitymo.org/DocumentCenter/View/19530/FOR-the-3rd-Ward-Oct2024_FINAL-PDF" target="_blank" rel="noopener">FOR the 3rd Ward Housing and Revitalization Plan, October 2024 (PDF)</a></li>
+          <li>University City, "Market at Olive Development" (city web page)</li>
+          <li>University City, "Community Vision 2040 Roadmap Report," 2022</li>
+          <li>University City, "University City Comprehensive Plan," 2024</li>
+          <li>Jon Kipper, "Target &amp; Dierbergs set to open near University City Costco," First Alert 4, April 21, 2026</li>
+          <li><a href="https://www.stlpr.org/economy-business/2018-06-07/university-city-leaders-try-to-reassure-residents-business-owners-about-redevelopment-plan" target="_blank" rel="noopener">St. Louis Public Radio, University City leaders try to reassure residents and business owners</a></li>
+          <li><a href="https://www.stlpr.org/government-politics-issues/2018-08-24/u-city-tif-advances-after-months-of-contention-over-future-of-3rd-ward" target="_blank" rel="noopener">St. Louis Public Radio, U. City TIF advances</a></li>
+          <li><a href="https://www.stlpr.org/post/business-owners-unofficial-chinatown-remain-limbo-u-city-ponders-new-development" target="_blank" rel="noopener">St. Louis Public Radio, Business owners in an unofficial Chinatown</a></li>
+          <li><a href="https://www.ksdk.com/article/news/local/business-journal/university-city-190-million-project-rezoning-process/63-1816f773-c022-4d79-a9a6-74dfde393d29" target="_blank" rel="noopener">KSDK, University City rezoning for the Olive and I-170 development</a></li>
+          <li><a href="https://patch.com/missouri/universitycity/tif-commission-hears-olive-boulevard-redevelopment-proposal" target="_blank" rel="noopener">Patch, TIF commission hears Olive Boulevard proposal</a></li>
+          <li><a href="https://patch.com/missouri/universitycity/bagels-go-uneaten-poorly-attended-olive-170-business-meeting" target="_blank" rel="noopener">Patch, Poorly attended Olive/I-170 business meeting</a></li>
+          <li><a href="https://patch.com/missouri/universitycity/no-vote-olive-170-project-monday-second-development-talks" target="_blank" rel="noopener">Patch, No vote on Olive/I-170 project</a></li>
+          <li>Yvette Joy Liebesman, "Olive/I-170 redevelopment has potential to benefit University City," St. Louis American</li>
+          <li><a href="https://abc13.com/third-ward-townhomes-condominiums-home-value/11832827/" target="_blank" rel="noopener">ABC13, Changing Third Ward: rising home prices pushing out families (Houston)</a></li>
+          <li><a href="https://www.yesmagazine.org/?p=113755" target="_blank" rel="noopener">YES! Magazine, University City Townhomes and displacement (Philadelphia)</a></li>
+          <li><a href="https://technical.ly/civic-news/university-city-district-2016-report/" target="_blank" rel="noopener">Technical.ly, University City District 2016 report (Philadelphia)</a></li>
+          <li><a href="https://www.thedp.com/article/2013/03/phila-residents-dispute-tax-increases" target="_blank" rel="noopener">The Daily Pennsylvanian, Residents dispute tax increases (Philadelphia)</a></li>
+          <li><a href="https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/2020/wp20-16.pdf" target="_blank" rel="noopener">Federal Reserve Bank of Philadelphia, working paper on gentrification and property taxes</a></li><li><a href="https://www.inquirer.com/politics/philadelphia/philadelphia-city-council-property-reassessment-home-values-20220509.html" target="_blank" rel="noopener">The Philadelphia Inquirer, City Council criticizes property reassessment (Philadelphia)</a></li><li>Franklin, Steven. "H-CAP Interview-Third Ward", 12 November 2026.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built from city documents, news reports and community interviews. Figures come from the sources listed above.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var order=['home','ward','concerns','voices','grant','evidence','proposal','conclusion','sources'];
+  var names={home:'Home',ward:'The Ward',concerns:'Concerns',voices:'Voices',grant:'Repair grant',evidence:'Evidence',proposal:'Our proposal',conclusion:'Conclusion',sources:'Sources'};
+  var css=document.createElement('style');
+  css.textContent=order.map(function(n){return 'body[data-view="'+n+'"] [data-page]:not([data-page~="'+n+'"])';}).join(',')+'{display:none!important}';
+  document.head.appendChild(css);
+  var pager=document.createElement('nav');pager.className='pager';pager.setAttribute('aria-label','Next and previous page');
+  var foot=document.querySelector('footer');foot.parentNode.insertBefore(pager,foot);
+  function view(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(!h||h==='top')return 'home';
+    if(order.indexOf(h)>-1)return h;
+    var el=document.getElementById(h);var sec=el&&el.closest('[data-page]');
+    return sec?sec.getAttribute('data-page').split(' ')[0]:'home';
+  }
+  var last=null;
+  function show(){
+    var v=view();
+    document.body.setAttribute('data-view',v);
+    [].forEach.call(document.querySelectorAll('.links a'),function(a){
+      if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    var i=order.indexOf(v),html='';
+    if(i>0)html+='<a class="prev" href="#'+order[i-1]+'"><small>Previous</small>'+names[order[i-1]]+'</a>';
+    if(i<order.length-1)html+='<a class="next" href="#'+order[i+1]+'"><small>Next</small>'+names[order[i+1]]+'</a>';
+    pager.innerHTML='<div class="wrap">'+html+'</div>';
+    if(last!==null&&last!==v)window.scrollTo(0,0);
+    last=v;
+  }
+  window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
